@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senin İçin Küçük Bir Yer 🤍</title>
+  <style>
+    :root {
+      --bg1: #fff1f2;
+      --bg2: #fce7f3;
+      --bg3: #fef3c7;
+      --card: rgba(255, 255, 255, 0.85);
+      --primary: #e11d48;
+      --primary-soft: #ffe4e6;
+      --text: #3b1d2e;
+      --muted: #7e5268;
+      --border: rgba(225, 29, 72, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      padding: 36px 16px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 24px 32px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.08);
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 28px 0 14px 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .box {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(225, 29, 72, 0.1);
+      border-color: var(--primary);
+    }
+
+    .box-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .box h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .box .hint {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .box .content {
+      display: none;
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    .box.open .content {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .box.open .hint {
+      display: none;
+    }
+
+    .quote-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.06);
+    }
+
+    .quote-text {
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      transition: opacity 0.25s ease;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .reply-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      text-align: center;
+    }
+
+    .reply-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .reply-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      resize: vertical;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    textarea:focus { border-color: var(--primary); }
+
+    .status {
+      font-size: 13.5px;
+      color: var(--primary);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ÜST KARŞILAMA -->
+    <div class="hero">
+      <div class="pill">Sadece Senin İçin 🤍</div>
+      <h1>Bazı insanlar sıradan bir günü bile güzelleştirir.</h1>
+      <p>Bu küçük sayfayı sadece girip birkaç güzel cümle oku, gülümse ve unutma diye hazırladım. Kutucuklara tek tek dokunabilirsin.</p>
+    </div>
+
+    <!-- DOKUNULAN KUTUCUKLAR -->
+    <div class="section-title">Sana Özel Kutucuklar</div>
+    <div class="grid">
+      <div class="box" onclick="this.classList.toggle('open')">
+        <div class="box-icon">🌙</div>
+        <h3>Ne Zaman Modun Düşerse</h3>
+        <div class="hint">Açmak için dokun</div>
+        <div class="content">Kötü bir gün sadece kötü bir gündür, kötü bir hayat değil. Üzüldüğünde ya da yorulduğunda her şeyi tek başına taşımak zorunda değilsin; bir mesaj uzağındayım.</div>
+      </div>
+
+      <div class="box" onclick="this.classList.toggle('open')">
+        <div class="box-icon">✨</div>
+        <h3>Sende En Sevdiğim Şey</h3>
+        <div class="hint">Açmak için dokun</div>
+        <div class="content">Sıradan bir sohbeti bile bir anda neşeli ve anlamlı hale getirebilmen. Bunu her zaman yüksek sesle söylemesem de hep fark ediyorum.</div>
+      </div>
+
+      <div class="box" onclick="this.classList.toggle('open')">
+        <div class="box-icon">💌</div>
+        <h3>Küçük Bir Hatırlatma</h3>
+        <div class="hint">Açmak için dokun</div>
+        <div class="content">Kendine biraz daha nazik davran. Bazen başkaları için harcadığın emeğin ve güzel enerjinin yarısını kendine ayırmayı unutuyorsun; sen bunu fazlasıyla hak ediyorsun.</div>
+      </div>
+
+      <div class="box" onclick="this.classList.toggle('open')">
+        <div class="box-icon">🌸</div>
+        <h3>Bana Göre Sen</h3>
+        <div class="hint">Açmak için dokun</div>
+        <div class="content">Huzur veren, gülüşü ortamın havasını değiştiren ve iyi ki tanımışım dedirten çok nadir insanlardan birisin.</div>
+      </div>
+    </div>
+
+    <!-- RASTGELE GÜZEL SÖZ KUTUSU -->
+    <div class="quote-card">
+      <div class="pill" style="margin-bottom: 12px;">Günün Sözü 🫧</div>
+      <div class="quote-text" id="quote-text">“Bazı insanların varlığı, sessiz bir odada çalan en güzel şarkı gibidir.”</div>
+      <button class="btn" onclick="newQuote()">Başka Bir Söz Göster ✨</button>
+    </div>
+
+    <!-- YANIT KUTUSU -->
+    <div class="reply-card">
+      <h3>Bana Bir Şey Bırakmak İster misin?</h3>
+      <p>Şu an aklından geçen tek bir kelime ya da küçük bir cümle bile yeterli.</p>
+      <textarea id="note" placeholder="Buraya yazabilirsin..."></textarea>
+      <button class="btn" id="send-btn" onclick="sendNote()">Gönder 🤍</button>
+      <div class="status" id="status"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/BURAYA_KODUNU_YAZ";
+
+    const quotes = [
+      "“Bazı insanların varlığı, sessiz bir odada çalan en güzel şarkı gibidir.”",
+      "“Güzel şeyler zaman alır ama seninle geçen zaman hiç yetmiyor.”",
+      "“Bir insanın yüzündeki tebessümün sebebi olabilmek dünyadaki en güzel his.”",
+      "“Ne kadar uzağa gidersen git, aklımda hep en güzel yerdesin.”",
+      "“Her şeyin yoluna gireceğine inan; bazen en güzel anlar en beklenmedik zamanda başlar.”",
+      "“Sana dair en sevdiğim şey, kendin olduğunda bile etrafına ışık saçman.”"
+    ];
+
+    let lastIdx = 0;
+    function newQuote() {
+      const el = document.getElementById("quote-text");
+      el.style.opacity = 0;
+      setTimeout(() => {
+        let nextIdx;
+        do { nextIdx = Math.floor(Math.random() * quotes.length); } while (nextIdx === lastIdx);
+        lastIdx = nextIdx;
+        el.textContent = quotes[nextIdx];
+        el.style.opacity = 1;
+      }, 220);
+    }
+
+    async function sendNote() {
+      const note = document.getElementById("note").value.trim();
+      const status = document.getElementById("status");
+      const btn = document.getElementById("send-btn");
+      if (!note) {
+        status.textContent = "Önce küçük bir şey yaz 🙂";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Gönderiliyor...";
+      try {
+        await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            Sayfa: "Senin İçin Küçük Bir Yer",
+            Not: note,
+            Tarih: new Date().toLocaleString("tr-TR")
+          })
+        });
+        status.textContent = "Ulaştı! Okuduğumda kesin gülümseyeceğim 🤍";
+        document.getElementById("note").value = "";
+      } catch (e) {
+        status.textContent = "Bağlantıda ufak bir sorun oldu, ama niyetin ulaştı.";
+      }
+      btn.disabled = false;
+      btn.textContent = "Gönder 🤍";
+    }
+  </script>
+</body>
+</html>
